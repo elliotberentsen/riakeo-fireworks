@@ -1,16 +1,22 @@
 "use client";
 
-import Image from "next/image";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { useRef } from "react";
-import { products } from "@/data/products";
+import { products, type ProductCategory } from "@/data/products";
+import ProductCard from "@/components/ProductCard";
 
 export default function ProductSlider() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [filter, setFilter] = useState<"all" | ProductCategory>("all");
+
+  const visibleProducts =
+    filter === "all"
+      ? products
+      : products.filter((product) => product.category === filter);
 
   const scroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
-      const scrollAmount = 320;
+      const scrollAmount = 360;
       scrollRef.current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth",
@@ -19,130 +25,102 @@ export default function ProductSlider() {
   };
 
   return (
-    <section className="py-12 md:py-20 bg-white">
-      <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex items-end justify-between mb-6 md:mb-4">
-          <div>
-            <h2 className="text-3xl md:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight">
-              Utforska vårt sortiment
+    <section className="py-20 lg:py-28 border-b border-[var(--border)]">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="space-y-3">
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+              Sortiment
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[var(--ink)]">
+              Utforska kollektionen
             </h2>
           </div>
 
-          {/* Navigation Arrows - Desktop */}
-          <div className="hidden md:flex gap-3">
-            <button
-              onClick={() => scroll("left")}
-              className="w-11 h-11 rounded-full border border-gray-200 hover:border-gray-400 hover:bg-gray-50 transition-all duration-300 flex items-center justify-center group"
-              aria-label="Scrolla vänster"
-            >
-              <svg
-                className="w-5 h-5 text-gray-400 group-hover:text-gray-700 transition-colors"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+          <div className="flex items-center justify-between md:justify-end gap-8">
+            {/* Minimal Category Filter */}
+            <div className="flex items-center gap-5" role="tablist" aria-label="Filtrera sortiment">
+              {[
+                { key: "all" as const, label: "Alla" },
+                { key: "batteri" as const, label: "Batterier" },
+                { key: "compound" as const, label: "Compounds" },
+              ].map((tab) => {
+                const active = filter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setFilter(tab.key);
+                      scrollRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+                    }}
+                    className={`text-sm pb-1 border-b transition-colors cursor-pointer ${
+                      active
+                        ? "border-[var(--ink)] text-[var(--ink)] font-medium"
+                        : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Desktop Arrows */}
+            <div className="hidden md:flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scroll("left")}
+                className="w-10 h-10 border border-[var(--border)] hover:border-[var(--ink)] transition-colors flex items-center justify-center text-[var(--ink)] cursor-pointer"
+                aria-label="Scrolla vänster"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              className="w-11 h-11 rounded-full border border-gray-200 hover:border-gray-400 hover:bg-gray-50 transition-all duration-300 flex items-center justify-center group"
-              aria-label="Scrolla höger"
-            >
-              <svg
-                className="w-5 h-5 text-gray-400 group-hover:text-gray-700 transition-colors"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => scroll("right")}
+                className="w-10 h-10 border border-[var(--border)] hover:border-[var(--ink)] transition-colors flex items-center justify-center text-[var(--ink)] cursor-pointer"
+                aria-label="Scrolla höger"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Product Slider */}
+        {/* Horizontal Gallery Rail */}
         <div
           ref={scrollRef}
-          className="flex gap-4 md:gap-6 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory"
-          style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-          }}
+          className="flex gap-6 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory"
         >
-          {products.map((product) => (
-            <Link
+          {visibleProducts.map((product) => (
+            <div
               key={product.slug}
-              href={`/produkt/${product.slug}`}
-              className="group flex-shrink-0 w-[260px] md:w-[300px] snap-start"
+              className="flex-shrink-0 w-[280px] sm:w-[320px] snap-start"
             >
-              {/* Product Card */}
-              <div className="relative bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-gray-300 hover:shadow-xl transition-all duration-300">
-                {/* Image Container */}
-                <div className="relative aspect-square bg-gray-100 overflow-hidden">
-                  <Image
-                    src={product.images.main}
-                    alt={product.name}
-                    fill
-                    className="object-contain p-4 md:p-6 transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-
-                {/* Product Info */}
-                <div className="p-4 md:p-5">
-                  {/* Product Name & Price */}
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <h3 className="text-base md:text-lg font-semibold text-gray-900 group-hover:text-red-600 transition-colors leading-tight">
-                      {product.name}
-                    </h3>
-                    <span className="text-base md:text-lg font-semibold text-gray-900 whitespace-nowrap">
-                      {product.priceSek.toLocaleString("sv-SE")} kr
-                    </span>
-                  </div>
-
-                  {/* Specs Row */}
-                  <div className="flex items-center gap-3 text-sm text-gray-500">
-                    <span>{product.specifications.shots} skott</span>
-                    <span>•</span>
-                    <span>{product.specifications.effectHeight}m höjd</span>
-                  </div>
-                </div>
-              </div>
-            </Link>
+              <ProductCard product={product} className="h-full" />
+            </div>
           ))}
         </div>
 
-        {/* View All Link */}
-        <div className="mt-8 md:mt-10 text-center">
+        {/* Footer Link */}
+        <div className="mt-10 flex items-center justify-between pt-6 border-t border-[var(--border)]">
+          <p className="font-mono-tech text-xs text-[var(--ink-muted)]">
+            Visar {visibleProducts.length} av {products.length} pjäser
+          </p>
           <Link
             href="/sortiment"
-            className="inline-flex items-center gap-2 text-gray-900 hover:text-red-600 font-medium transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
           >
             Se hela sortimentet
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

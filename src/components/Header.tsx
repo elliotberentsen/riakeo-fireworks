@@ -1,59 +1,92 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const navLinks = [
+  { href: "/sortiment", label: "Sortiment", exact: true },
+  { href: "/sortiment/batterier", label: "Batterier", exact: false },
+  { href: "/sortiment/compounds", label: "Compounds", exact: false },
+  { href: "/aterforsaljare", label: "Återförsäljare", exact: false },
+];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-  const navLinks = [
-    { href: "/sortiment/batterier", label: "Batterier" },
-    { href: "/sortiment/compounds", label: "Compounds" },
-    { href: "/aterforsaljare", label: "Återförsäljare" },
-  ];
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMenuOpen]);
+
+  const isActive = (href: string, exact: boolean) => {
+    if (exact) return pathname === href;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[1000]">
-      <div className="bg-black text-white">
-        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-4 lg:px-8">
-          <div className="flex items-center justify-between h-12 md:h-12 lg:h-12">
-          {/* Logo */}
-          <Link href="/" className="flex items-center">
+    <header className="fixed top-0 left-0 right-0 z-[1000] bg-[var(--bg)]/92 backdrop-blur-md border-b border-[var(--border)]">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex items-center justify-between h-16">
+          {/* Official Riakeo Logo */}
+          <Link
+            href="/"
+            className="flex items-center transition-opacity hover:opacity-85"
+            aria-label="Riakeo Fireworks – Startsida"
+          >
             <Image
               src="/logo-riakeo.png"
               alt="Riakeo Fireworks"
               width={130}
-              height={38}
+              height={39}
               priority
-              className="h-10 md:h-10 w-auto"
+              className="h-8 sm:h-9 w-auto"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-12">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="group relative text-m font-semibold tracking-wide text-white transition-all duration-200 hover:text-gray-200 hover:-translate-y-0.5"
-              >
-                <span className="relative">
+          <nav className="hidden md:flex items-center gap-10" aria-label="Huvudmeny">
+            {navLinks.map((link) => {
+              const active = isActive(link.href, link.exact);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative py-1 text-[14px] tracking-[0.01em] transition-colors ${
+                    active
+                      ? "text-[var(--ink)] font-medium"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                  }`}
+                >
                   {link.label}
-                  <span className="absolute -bottom-2 left-0 h-[2px] w-0 bg-red-600 transition-all duration-300 group-hover:w-full" />
-                </span>
-              </Link>
-            ))}
+                  {active && (
+                    <span className="absolute -bottom-[21px] left-0 right-0 h-[1.5px] bg-[var(--ink)]" />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <button
+            type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-white"
-            aria-label="Toggle menu"
+            className="md:hidden -mr-2 p-2 text-[var(--ink)] transition-opacity hover:opacity-70"
+            aria-label={isMenuOpen ? "Stäng meny" : "Öppna meny"}
+            aria-expanded={isMenuOpen}
           >
             <svg
-              className="w-6 h-6"
+              className="w-5 h-5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -70,66 +103,73 @@ export default function Header() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={1.5}
-                  d="M4 6h16M4 12h16M4 18h16"
+                  d="M4 7h16M4 17h16"
                 />
               )}
             </svg>
           </button>
         </div>
-
-        </div>
       </div>
 
       {/* Mobile Fullscreen Navigation */}
       <div
-        className={`md:hidden fixed inset-0 z-[600] bg-white transition-all duration-300 ${
+        className={`md:hidden fixed inset-0 top-16 z-[900] bg-[var(--bg)] transition-opacity duration-200 ${
           isMenuOpen
-            ? "opacity-100 pointer-events-auto translate-y-0"
-            : "opacity-0 pointer-events-none -translate-y-2"
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
       >
-        <div className="flex items-center justify-between h-12 px-2.5 border-b border-gray-100">
-          <Link href="/" className="flex items-center" onClick={() => setIsMenuOpen(false)}>
-            <Image
-              src="/logo-riakeo.png"
-              alt="Riakeo Fireworks"
-              width={130}
-              height={38}
-              priority
-              className="h-7 w-auto"
-            />
-          </Link>
-          <button
-            onClick={() => setIsMenuOpen(false)}
-            className="p-2 text-gray-800"
-            aria-label="Close menu"
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        <nav
+          className="h-full flex flex-col justify-between px-6 py-10"
+          aria-label="Mobilmeny"
+        >
+          <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+            {navLinks.map((link, index) => {
+              const active = isActive(link.href, link.exact);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-between py-5 text-xl font-medium tracking-tight text-[var(--ink)]"
+                >
+                  <span className="flex items-baseline gap-4">
+                    <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
+                      0{index + 1}
+                    </span>
+                    <span className={active ? "text-[var(--accent)]" : ""}>
+                      {link.label}
+                    </span>
+                  </span>
+                  <svg
+                    className="w-4 h-4 text-[var(--ink-muted)]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="pt-8 border-t border-[var(--border)] space-y-2 text-sm text-[var(--ink-secondary)]">
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              Kontakt
+            </p>
+            <a
+              href="mailto:kundtjanst@festivalfyrverkeri.com"
+              className="block text-[var(--ink)]"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
-        <nav className="h-[calc(100vh-48px)] flex flex-col items-start justify-start gap-6 px-2.5 pt-10 text-lg font-medium uppercase tracking-wide text-gray-900">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setIsMenuOpen(false)}
-              className="transition-colors hover:text-red-600"
-            >
-              {link.label}
-            </Link>
-          ))}
+              kundtjanst@festivalfyrverkeri.com
+            </a>
+          </div>
         </nav>
       </div>
     </header>

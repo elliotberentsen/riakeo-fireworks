@@ -4,132 +4,83 @@ import { useState } from "react";
 
 interface ProductAccordionProps {
   produktfordelar: string[];
-  specifications: {
-    shots: number;
-    effectHeight: number;
-    duration: number;
-    caliber: number | string;
-    shotType?: string;
-    nem?: number;
-  };
   description: string;
 }
 
 export default function ProductAccordion({
   produktfordelar,
-  specifications,
   description,
 }: ProductAccordionProps) {
   const [openSection, setOpenSection] = useState<
-    "benefits" | "specs" | "description" | null
-  >("benefits");
+    "description" | "benefits" | "safety" | null
+  >("description");
 
   const sections = [
-    {
-      id: "benefits" as const,
-      title: "Produktfördelar",
-      content: (
-        <div className="flex flex-wrap gap-2">
-          {produktfordelar.map((fordel) => (
-            <span
-              key={fordel}
-              className="px-4 py-2 bg-gray-100 text-gray-800 text-sm font-medium rounded-full"
-            >
-              {fordel}
-            </span>
-          ))}
-        </div>
-      ),
-    },
-    {
-      id: "specs" as const,
-      title: "Specifikationer",
-      content: (
-        <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 bg-gray-50 rounded-xl">
-            <p className="text-sm text-gray-500 mb-1">Antal skott</p>
-            <p className="text-xl font-bold text-gray-900">{specifications.shots}</p>
-          </div>
-          <div className="p-4 bg-gray-50 rounded-xl">
-            <p className="text-sm text-gray-500 mb-1">Effekthöjd</p>
-            <p className="text-xl font-bold text-gray-900">
-              {specifications.effectHeight} m
-            </p>
-          </div>
-          <div className="p-4 bg-gray-50 rounded-xl">
-            <p className="text-sm text-gray-500 mb-1">Brinntid</p>
-            <p className="text-xl font-bold text-gray-900">{specifications.duration} sek</p>
-          </div>
-          <div className="p-4 bg-gray-50 rounded-xl">
-            <p className="text-sm text-gray-500 mb-1">Kaliber</p>
-            <p className="text-xl font-bold text-gray-900">{specifications.caliber} mm</p>
-          </div>
-          {specifications.shotType ? (
-            <div className="p-4 bg-gray-50 rounded-xl">
-              <p className="text-sm text-gray-500 mb-1">Typ av skott</p>
-              <p className="text-lg font-bold text-gray-900">{specifications.shotType}</p>
-            </div>
-          ) : null}
-          {specifications.nem != null ? (
-            <div className="p-4 bg-gray-50 rounded-xl">
-              <p className="text-sm text-gray-500 mb-1">NEM</p>
-              <p className="text-xl font-bold text-gray-900">{specifications.nem} kg</p>
-            </div>
-          ) : null}
-        </div>
-      ),
-    },
     {
       id: "description" as const,
       title: "Beskrivning",
       content: (
-        <div className="prose prose-gray max-w-none">
+        <div className="space-y-4">
           {description.split("\n\n").map((paragraph, index) => (
-            <p key={index} className="text-gray-600 leading-relaxed mb-4">
+            <p
+              key={index}
+              className="text-sm sm:text-[15px] text-[var(--ink-secondary)] leading-[1.7]"
+            >
               {paragraph}
             </p>
           ))}
         </div>
       ),
     },
+    {
+      id: "benefits" as const,
+      title: "Egenskaper",
+      content: (
+        <ul className="flex flex-wrap gap-2">
+          {produktfordelar.map((fordel) => (
+            <li
+              key={fordel}
+              className="px-3.5 py-1.5 border border-[var(--border)] bg-[var(--surface-elevated)] font-mono-tech text-xs text-[var(--ink)]"
+            >
+              {fordel}
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
+      id: "safety" as const,
+      title: "Säkerhet & hantering",
+      content: (
+        <ul className="space-y-2.5 text-sm text-[var(--ink-secondary)] leading-relaxed">
+          <li>Placera pjäsen stadigt på ett plant, hårt och icke-brännbart underlag.</li>
+          <li>Följ alltid säkerhetsavstånd och bruksanvisning tryckt på produkten.</li>
+          <li>18-årsgräns gäller för inköp och användning i Sverige.</li>
+        </ul>
+      ),
+    },
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="border-t border-[var(--border)]">
       {sections.map((section) => {
         const isOpen = openSection === section.id;
         return (
-          <div key={section.id} className="border-b border-gray-100 pb-4">
+          <div key={section.id} className="border-b border-[var(--border)]">
             <button
               type="button"
               onClick={() => setOpenSection(isOpen ? null : section.id)}
-              className="w-full flex items-center justify-between text-left"
+              className="w-full py-5 flex items-center justify-between text-left cursor-pointer group"
               aria-expanded={isOpen}
             >
-              <h3 className="text-lg font-semibold text-gray-900">{section.title}</h3>
-              <span className="text-gray-500">
-                {isOpen ? (
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 12h14" />
-                  </svg>
-                ) : (
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 5v14m7-7H5" />
-                  </svg>
-                )}
+              <span className="text-[15px] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                {section.title}
+              </span>
+              <span className="font-mono-tech text-base text-[var(--ink-muted)] leading-none">
+                {isOpen ? "−" : "+"}
               </span>
             </button>
-            {isOpen && <div className="mt-4">{section.content}</div>}
+            {isOpen && <div className="pb-6">{section.content}</div>}
           </div>
         );
       })}

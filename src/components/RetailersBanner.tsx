@@ -1,61 +1,79 @@
-import Image from "next/image";
 import Link from "next/link";
+import { retailers } from "@/data/retailers";
+
+const FEATURED_CITIES = [
+  "Stockholm",
+  "Göteborg",
+  "Uppsala",
+  "Lund",
+  "Linköping",
+  "Jönköping",
+  "Örebro",
+  "Umeå",
+  "Luleå",
+  "Växjö",
+  "Kalmar",
+  "Borås",
+];
 
 export default function RetailersBanner() {
+  const uniqueCities = new Set(retailers.map((r) => r.kommun)).size;
+
   return (
-    <section className="bg-white">
-      <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 pb-12 md:pb-20">
-        <div className="relative rounded-2xl overflow-hidden">
-          {/* Desktop Image */}
-          <div className="hidden md:block relative aspect-[21/9] w-full">
-            <Image
-              src="/images/banners-heros/retailers-riakeo.webp"
-              alt="Hitta butik nära dig"
-              fill
-              className="object-cover"
-            />
-          </div>
-
-          {/* Mobile Image */}
-          <div className="md:hidden relative aspect-[4/5] w-full">
-            <Image
-              src="/images/banners-heros/retailers-riakeo-mobile.webp"
-              alt="Hitta butik nära dig"
-              fill
-              className="object-cover"
-            />
-          </div>
-
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-black/30" />
-
-          {/* Content - Centered on mobile, bottom positioned on desktop */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center md:items-start md:justify-end md:p-8">
-            {/* Title */}
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white text-center md:text-left mb-4 md:mb-0">
-              Hitta butik nära dig
+    <section className="py-20 lg:py-28">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="bg-[var(--obsidian)] text-[#F5F4F0] p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          {/* Left Content */}
+          <div className="lg:col-span-7 space-y-6">
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8A867E]">
+              Återförsäljare
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.03em] leading-[1.08] max-w-[16ch]">
+              Hitta din närmaste butik i Sverige.
             </h2>
-
-            {/* CTA Button - Only this is a link */}
-            <Link
-              href="/aterforsaljare"
-              className="group inline-flex items-center gap-2 bg-white text-gray-900 text-sm font-medium px-5 py-3 rounded-full hover:bg-gray-100 hover:shadow-lg hover:scale-105 transition-all duration-300 md:absolute md:bottom-8 md:right-8"
-            >
-              Se återförsäljare
-              <svg
-                className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+            <p className="text-sm sm:text-base text-[#A39F97] leading-relaxed max-w-[48ch]">
+              Riakeos sortiment säljs via {retailers.length} auktoriserade
+              återförsäljare på {uniqueCities} orter – från Lund i söder till
+              Boden i norr.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/aterforsaljare"
+                className="inline-flex items-center gap-3 h-12 px-7 bg-[#F5F4F0] text-[var(--obsidian)] text-sm font-medium hover:bg-white transition-colors"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </Link>
+                Se karta och butiker
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Quiet Typographic City Directory */}
+          <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-[var(--obsidian-border)] pt-8 lg:pt-0 lg:pl-12 space-y-4">
+            <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8A867E]">
+              Utvalda orter
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-y-2.5 gap-x-6 text-sm text-[#D4D1CA]">
+              {FEATURED_CITIES.map((city) => (
+                <span key={city} className="truncate">
+                  {city}
+                </span>
+              ))}
+            </div>
+            <p className="font-mono-tech text-[11px] text-[#8A867E] pt-2">
+              + {Math.max(0, uniqueCities - FEATURED_CITIES.length)} ytterligare orter
+            </p>
           </div>
         </div>
       </div>

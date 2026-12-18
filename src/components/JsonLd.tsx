@@ -1,22 +1,34 @@
 import { Product } from "@/data/products";
+import { Retailer } from "@/data/retailers";
+
+const BASE_URL = "https://riakeo.se";
 
 // Organization Schema - for the whole site
 export function OrganizationJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${BASE_URL}/#organization`,
     name: "Riakeo Fireworks",
-    url: "https://riakeo.se",
-    logo: "https://riakeo.se/logo-riakeo.png",
+    alternateName: ["Riakeo", "Riakeo Sverige", "Riakeo Fyrverkerier"],
+    url: BASE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: `${BASE_URL}/logo-riakeo.png`,
+    },
     description:
-      "Professionell fyrverkerileverantör i Sverige. Vi levererar högkvalitativa fyrverkerier till återförsäljare och evenemang.",
+      "Officiell leverantör av Riakeo Fireworks i Sverige. Koreograferade fyrverkeribatterier och compounds via auktoriserade återförsäljare i hela landet.",
+    areaServed: {
+      "@type": "Country",
+      name: "Sweden",
+    },
     address: {
       "@type": "PostalAddress",
       addressCountry: "SE",
     },
     contactPoint: {
       "@type": "ContactPoint",
-      email: "info@riakeo.se",
+      email: "kundtjanst@festivalfyrverkeri.com",
       contactType: "customer service",
       availableLanguage: "Swedish",
     },
@@ -36,11 +48,16 @@ export function WebsiteJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Riakeo Fireworks",
-    url: "https://riakeo.se",
+    "@id": `${BASE_URL}/#website`,
+    name: "Riakeo Fireworks Sverige",
+    alternateName: ["Riakeo", "Riakeo Fireworks", "Riakeo Fyrverkerier"],
+    url: BASE_URL,
     inLanguage: "sv-SE",
+    publisher: {
+      "@id": `${BASE_URL}/#organization`,
+    },
     description:
-      "Professionell fyrverkerileverantör i Sverige med högkvalitativa fyrverkerier.",
+      "Officiell webbplats för Riakeo Fireworks i Sverige med sortiment av batterier, compounds, effektvideor och auktoriserade återförsäljare.",
   };
 
   return (
@@ -48,6 +65,61 @@ export function WebsiteJsonLd() {
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
+  );
+}
+
+// Homepage WebPage + FAQ Schema to anchor brand entity on "/"
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export function HomePageJsonLd({ faqs }: { faqs: FaqItem[] }) {
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${BASE_URL}/#webpage`,
+    url: BASE_URL,
+    name: "Riakeo Fireworks Sverige | Batterier, Compounds & Återförsäljare",
+    inLanguage: "sv-SE",
+    isPartOf: {
+      "@id": `${BASE_URL}/#website`,
+    },
+    about: {
+      "@id": `${BASE_URL}/#organization`,
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${BASE_URL}/logo-riakeo.png`,
+    },
+    description:
+      "Officiell sida för Riakeo Fireworks i Sverige. Utforska Riakeos sortiment av batterier och compounds, se effektvideor och hitta närmaste återförsäljare.",
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+    </>
   );
 }
 
@@ -62,21 +134,25 @@ export function ProductJsonLd({ product }: ProductJsonLdProps) {
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: `https://riakeo.se${product.images.main}`,
+    image: `${BASE_URL}${product.images.main}`,
     sku: product.slug,
     brand: {
       "@type": "Brand",
       name: "Riakeo",
+      url: BASE_URL,
+    },
+    manufacturer: {
+      "@id": `${BASE_URL}/#organization`,
     },
     category: product.categoryLabel,
     offers: {
       "@type": "Offer",
+      url: `${BASE_URL}/produkt/${product.slug}`,
       price: product.priceSek,
       priceCurrency: "SEK",
       availability: "https://schema.org/InStock",
       seller: {
-        "@type": "Organization",
-        name: "Riakeo Fireworks",
+        "@id": `${BASE_URL}/#organization`,
       },
     },
     additionalProperty: [
@@ -148,7 +224,11 @@ interface ItemListJsonLdProps {
   products: Product[];
 }
 
-export function ItemListJsonLd({ name, description, products }: ItemListJsonLdProps) {
+export function ItemListJsonLd({
+  name,
+  description,
+  products,
+}: ItemListJsonLdProps) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -161,8 +241,13 @@ export function ItemListJsonLd({ name, description, products }: ItemListJsonLdPr
       item: {
         "@type": "Product",
         name: product.name,
-        url: `https://riakeo.se/produkt/${product.slug}`,
-        image: `https://riakeo.se${product.images.main}`,
+        url: `${BASE_URL}/produkt/${product.slug}`,
+        image: `${BASE_URL}${product.images.main}`,
+        brand: {
+          "@type": "Brand",
+          name: "Riakeo",
+          url: BASE_URL,
+        },
         offers: {
           "@type": "Offer",
           price: product.priceSek,
@@ -180,28 +265,39 @@ export function ItemListJsonLd({ name, description, products }: ItemListJsonLdPr
   );
 }
 
-// Local Business Schema for retailers page
-export function LocalBusinessJsonLd() {
+// Local Business & Retailers Directory Schema for retailers page
+export function LocalBusinessJsonLd({
+  retailers = [],
+}: {
+  retailers?: Retailer[];
+}) {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Riakeo Fireworks",
-    description: "Fyrverkerileverantör med återförsäljare över hela Sverige",
-    url: "https://riakeo.se",
-    image: "https://riakeo.se/logo-riakeo.png",
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "SE",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 62.5,
-      longitude: 15.5,
-    },
-    areaServed: {
-      "@type": "Country",
-      name: "Sweden",
-    },
+    "@type": "ItemList",
+    name: "Återförsäljare av Riakeo Fireworks i Sverige",
+    description:
+      "Auktoriserade återförsäljare som säljer Riakeo fyrverkerier i Sverige",
+    numberOfItems: retailers.length,
+    itemListElement: retailers.map((retailer, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Store",
+        name: `${retailer.name} (${retailer.kommun})`,
+        telephone: retailer.phone,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: retailer.address,
+          addressLocality: retailer.kommun,
+          addressCountry: "SE",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: retailer.coordinates.lat,
+          longitude: retailer.coordinates.lng,
+        },
+      },
+    })),
   };
 
   return (

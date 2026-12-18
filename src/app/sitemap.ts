@@ -4,19 +4,25 @@ import { products } from "@/data/products";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://riakeo.se";
 
-  // Static pages
+  // Static core hub pages
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: new Date(),
       changeFrequency: "weekly",
-      priority: 1,
+      priority: 1.0,
     },
     {
       url: `${baseUrl}/sortiment`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/aterforsaljare`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/sortiment/batterier`,
@@ -31,12 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/aterforsaljare`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/integritetspolicy`,
       lastModified: new Date(),
       changeFrequency: "yearly",
@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/produkt/${product.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: 0.8,
+    priority: 0.7,
   }));
 
   return [...staticPages, ...productPages];

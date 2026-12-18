@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Archivo, Archivo_Black } from "next/font/google";
+import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/JsonLd";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const archivoBlack = Archivo_Black({
-  variable: "--font-archivo-black",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500"],
 });
 
 const baseUrl = "https://riakeo.se";
@@ -20,22 +20,23 @@ const baseUrl = "https://riakeo.se";
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Riakeo Fireworks | Sveriges Fyrverkerileverantör",
+    default: "Riakeo Fireworks Sverige | Batterier, Compounds & Återförsäljare",
     template: "%s | Riakeo Fireworks",
   },
   description:
-    "Professionell fyrverkerileverantör i Sverige. Köp högkvalitativa fyrverkerier som batterier, compounds och raketer för nyår och evenemang.",
+    "Officiell sida för Riakeo Fireworks i Sverige. Utforska Riakeos sortiment av batterier och compounds, se effektvideor och hitta auktoriserade återförsäljare.",
   keywords: [
+    "Riakeo",
+    "Riakeo Fireworks",
+    "Riakeo Sverige",
+    "Riakeo fyrverkerier",
+    "köpa Riakeo",
+    "Riakeo återförsäljare",
     "fyrverkerier",
-    "fireworks",
-    "köpa fyrverkerier",
     "nyårsfyrverkerier",
     "batterier fyrverkerier",
     "compounds",
-    "Sverige",
-    "fyrverkerileverantör",
     "pyroteknik",
-    "Riakeo",
   ],
   authors: [{ name: "Riakeo Fireworks" }],
   creator: "Riakeo Fireworks",
@@ -56,9 +57,9 @@ export const metadata: Metadata = {
     locale: "sv_SE",
     url: baseUrl,
     siteName: "Riakeo Fireworks",
-    title: "Riakeo Fireworks | Sveriges Fyrverkerileverantör",
+    title: "Riakeo Fireworks Sverige | Batterier, Compounds & Återförsäljare",
     description:
-      "Professionell fyrverkerileverantör i Sverige. Köp högkvalitativa fyrverkerier för nyår och evenemang.",
+      "Officiell sida för Riakeo Fireworks i Sverige. Utforska Riakeos sortiment av batterier och compounds och hitta närmaste återförsäljare.",
     images: [
       {
         url: "/logo-riakeo.png",
@@ -70,13 +71,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Riakeo Fireworks | Sveriges Fyrverkerileverantör",
+    title: "Riakeo Fireworks Sverige | Batterier, Compounds & Återförsäljare",
     description:
-      "Professionell fyrverkerileverantör i Sverige. Köp högkvalitativa fyrverkerier.",
+      "Officiell sida för Riakeo Fireworks i Sverige. Batterier, compounds och auktoriserade återförsäljare.",
     images: ["/logo-riakeo.png"],
-  },
-  alternates: {
-    canonical: baseUrl,
   },
   category: "shopping",
 };
@@ -87,12 +85,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="sv">
+    <html lang="sv" className={`${dmSans.variable} ${ibmPlexMono.variable}`}>
       <head>
         <OrganizationJsonLd />
         <WebsiteJsonLd />
       </head>
-      <body className={`${archivo.variable} ${archivoBlack.variable} antialiased`}>
+      <body className="antialiased bg-[var(--bg)] text-[var(--ink)] selection:bg-[var(--ink)] selection:text-[var(--bg)]">
         {children}
       </body>
     </html>

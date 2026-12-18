@@ -81,6 +81,13 @@ export const retailers: Retailer[] = [
     coordinates: { lat: 59.715213981451065, lng: 14.18546646752831 },
   },
   {
+    name: "Agera",
+    kommun: "Funäsdalen",
+    address: "Rörosvägen 43, Funäsdalen",
+    phone: "0684-29040",
+    coordinates: { lat: 62.54963514628074, lng: 12.519319669697849 },
+  },
+  {
     name: "Fyrverkeri Outlet",
     kommun: "Färjestaden",
     address: "Torslunda 102, Färjestaden",
@@ -109,11 +116,18 @@ export const retailers: Retailer[] = [
     coordinates: { lat: 59.25079909660057, lng: 17.99871908469574 },
   },
   {
-    name: "Ljudbyggaren",
+    name: "Pyrosyd - Ljudbyggaren",
     kommun: "Hyllinge",
     address: "Örtgatan 22, Hyllinge",
     phone: "042-164750",
     coordinates: { lat: 56.103017113431214, lng: 12.87143181337933 },
+  },
+  {
+    name: "Agera",
+    kommun: "Idre",
+    address: "Ljunghemsvägen 8, Idre",
+    phone: "070-6662437",
+    coordinates: { lat: 61.85001647105123, lng: 12.76755584083234 },
   },
   {
     name: "Höglandets Fyrverkeri",
@@ -144,7 +158,7 @@ export const retailers: Retailer[] = [
     coordinates: { lat: 57.48280305664566, lng: 12.080453745521417 },
   },
   {
-    name: "Festival Fyrverkerier",
+    name: "4 Home (Vid Colorama)",
     kommun: "Kungsbacka",
     address: "Kungsparksvägen 50, Kungsbacka",
     phone: "0704-719700",
@@ -172,9 +186,9 @@ export const retailers: Retailer[] = [
     coordinates: { lat: 58.419869306747884, lng: 15.602780840477736 },
   },
   {
-    name: "Fyrverkeri Outlet",
+    name: "Fyrverkeri Outlet (Vid Intersport)",
     kommun: "Ljungby",
-    address: "Nyponvägen 7 A, Ljungby",
+    address: "Ringvägen 1 A, Ljungby",
     phone: "0706-782500",
     coordinates: { lat: 56.810438389088226, lng: 13.908050440400183 },
   },
@@ -214,11 +228,11 @@ export const retailers: Retailer[] = [
     coordinates: { lat: 56.48501665865347, lng: 13.529287849007051 },
   },
   {
-    name: "Fyrverkerikungen.se",
-    kommun: "Nacka",
-    address: "Skvaltansväg 11, Nacka",
-    phone: "08-261200",
-    coordinates: { lat: 59.31239922908525, lng: 18.175043241825964 },
+    name: "Direkten",
+    kommun: "Nora",
+    address: "Prästgatan 20, Nora",
+    phone: "070-0908166",
+    coordinates: { lat: 59.52032198911738, lng: 15.03655186956769 },
   },
   {
     name: "Fyrverkeri Outlet",
@@ -226,6 +240,13 @@ export const retailers: Retailer[] = [
     address: "Granitvägen 1, Nybro",
     phone: "0706-782500",
     coordinates: { lat: 56.73142395541645, lng: 15.963610140396375 },
+  },
+  {
+    name: "Holmgrens",
+    kommun: "Nyköping",
+    address: "Gumsbackevägen 6, Nyköping",
+    phone: "0155-202650",
+    coordinates: { lat: 58.74899039245319, lng: 16.974764598370207 },
   },
   {
     name: "Höglandets Fyrverkeri",
@@ -242,32 +263,11 @@ export const retailers: Retailer[] = [
     coordinates: { lat: 58.395415206709735, lng: 13.834699887794962 },
   },
   {
-    name: "Fyrverkerikungen.se",
+    name: "Fyrverkeri Magasinet",
     kommun: "Sollentuna",
     address: "Sollentunavägen 225, Sollentuna",
-    phone: "08-261200",
+    phone: "073-5534107",
     coordinates: { lat: 59.4403811718486, lng: 17.94992219819857 },
-  },
-  {
-    name: "Fyrverkerikungen.se",
-    kommun: "Spånga",
-    address: "Banmästarvägen 54, Spånga",
-    phone: "08-261200",
-    coordinates: { lat: 59.371298865439755, lng: 17.92893754052429 },
-  },
-  {
-    name: "Fyrverkerigrossen",
-    kommun: "Södertälje",
-    address: "Wedavägen 2 B, Södertälje",
-    phone: "0728-644909",
-    coordinates: { lat: 59.20485355170783, lng: 17.64435678656847 },
-  },
-  {
-    name: "Benisab Fritidsmöbler",
-    kommun: "Tingsryd",
-    address: "Strömsgatan, Tingsryd",
-    phone: "0703-427993",
-    coordinates: { lat: 56.52109658121775, lng: 14.988060259539255 },
   },
   {
     name: "Varberg Palls Fyrverkerier",
@@ -282,13 +282,6 @@ export const retailers: Retailer[] = [
     address: "Vintervägen 2, Tyresö",
     phone: "08-7984250",
     coordinates: { lat: 59.24495479525101, lng: 18.21925022517618 },
-  },
-  {
-    name: "Fyrverkerigrossen",
-    kommun: "Täby",
-    address: "Saluvägen 1, Täby",
-    phone: "0728-644909",
-    coordinates: { lat: 59.46281244943506, lng: 18.134543340528744 },
   },
   {
     name: "Smällkul & Event",
@@ -317,13 +310,6 @@ export const retailers: Retailer[] = [
     address: "Älgvägen 5, Växjö",
     phone: "0706-782500",
     coordinates: { lat: 56.9040626103071, lng: 14.819410009720876 },
-  },
-  {
-    name: "Benisab Fritidsmöbler",
-    kommun: "Växjö",
-    address: "Deltavägen 5, Växjö",
-    phone: "0703-427993",
-    coordinates: { lat: 56.90367955989812, lng: 14.831260798075569 },
   },
   {
     name: "Sötvaruhuset",

@@ -1,8 +1,8 @@
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import RetailersMapClient from "@/components/RetailersMapClient";
-import { LocalBusinessJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, LocalBusinessJsonLd } from "@/components/JsonLd";
 import { retailers } from "@/data/retailers";
-import Image from "next/image";
 
 export const metadata = {
   title: "Hitta Återförsäljare",
@@ -18,56 +18,63 @@ export const metadata = {
   },
 };
 
-// Page will be revealed on December 20, 2026
-const REVEAL_DATE = new Date("2026-12-20T00:00:00");
-
-function ComingSoonPage() {
-  return (
-    <div className="relative min-h-screen w-full overflow-hidden">
-      {/* Background Image */}
-      <Image
-        src="/images/banners-heros/retailers-riakeo.webp"
-        alt="Riakeo Fireworks"
-        fill
-        priority
-        className="object-cover"
-      />
-      
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/60" />
-      
-      {/* Header */}
-      <div className="relative z-20">
-        <Header />
-      </div>
-      
-      {/* Content */}
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center">
-        <h1 className="mb-6 text-4xl font-bold text-white md:text-6xl lg:text-7xl">
-          Återförsäljare
-        </h1>
-        <p className="max-w-xl text-lg text-white/80 md:text-xl">
-          Denna sida öppnar den 20 december
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function AterforsaljarePage() {
-  const now = new Date();
-  const isBeforeReveal = now < REVEAL_DATE;
-
-  if (isBeforeReveal) {
-    return <ComingSoonPage />;
-  }
+  const uniqueCities = new Set(retailers.map((r) => r.kommun)).size;
+  const breadcrumbItems = [
+    { name: "Riakeo", url: "https://riakeo.se" },
+    { name: "Återförsäljare", url: "https://riakeo.se/aterforsaljare" },
+  ];
 
   return (
-    <div className="min-h-screen bg-white">
-      <LocalBusinessJsonLd />
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col">
+      <LocalBusinessJsonLd retailers={retailers} />
+      <BreadcrumbJsonLd items={breadcrumbItems} />
       <Header />
-      <div className="h-12" />
+      <div className="h-16" />
+
+      {/* Interactive Map */}
       <RetailersMapClient retailers={retailers} />
+
+      {/* Server-Rendered Directory for Accessibility & Local SEO */}
+      <section className="py-20 lg:py-28 border-t border-[var(--border)] bg-[var(--bg)]">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+          <div className="max-w-2xl space-y-3">
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+              Butiksförteckning · {retailers.length} butiker på {uniqueCities} orter
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[var(--ink)]">
+              Alla Riakeo-återförsäljare i Sverige
+            </h1>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)] bg-[var(--surface-elevated)]">
+            {retailers.map((retailer) => (
+              <div
+                key={`${retailer.name}-${retailer.address}`}
+                className="p-5 sm:p-6 border-r border-b border-[var(--border)] space-y-1.5"
+              >
+                <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                  {retailer.kommun}
+                </p>
+                <h3 className="text-base font-medium text-[var(--ink)]">
+                  {retailer.name}
+                </h3>
+                <p className="text-sm text-[var(--ink-secondary)]">
+                  {retailer.address}
+                </p>
+                <a
+                  href={`tel:${retailer.phone}`}
+                  className="inline-block pt-1 font-mono-tech text-xs text-[var(--ink-secondary)] hover:text-[var(--accent)] transition-colors"
+                >
+                  {retailer.phone}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }

@@ -2,33 +2,34 @@
 @import "leaflet/dist/leaflet.css";
 
 :root {
-  /* Nordic Dark Theme - Perfect for Fireworks */
-  --background: #0c0c0f;
-  --background-secondary: #14141a;
-  --foreground: #f4f4f5;
-  --foreground-muted: #a1a1aa;
-  
-  /* Accent - Warm amber/gold for that firework glow */
-  --accent: #f59e0b;
-  --accent-light: #fbbf24;
-  --accent-glow: rgba(245, 158, 11, 0.15);
-  
-  /* Borders */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.15);
-  
-  /* Spacing rhythm */
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 2rem;
-  --space-lg: 4rem;
-  --space-xl: 8rem;
+  /* Nordic Minimalist Light Palette */
+  --bg: #faf9f7;
+  --surface: #f2f0ec;
+  --surface-elevated: #ffffff;
+
+  /* Dark Architectural Contrast Surfaces */
+  --obsidian: #111110;
+  --obsidian-elevated: #1a1a18;
+  --obsidian-border: rgba(255, 255, 255, 0.1);
+
+  /* Ink Hierarchy */
+  --ink: #121211;
+  --ink-secondary: #575550;
+  --ink-muted: #8a867e;
+
+  /* Hairlines */
+  --border: #e5e2dc;
+  --border-strong: #cfcac1;
+
+  /* Restrained Signature Accent (echoing Riakeo crimson) */
+  --accent: #c81e1e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-archivo);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
 * {
@@ -37,84 +38,32 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-archivo), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1 {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-weight: 700;
+.font-mono-tech {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Subtle glow effect for accent elements */
-.glow {
-  box-shadow: 0 0 40px var(--accent-glow), 0 0 80px var(--accent-glow);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Custom selection */
-::selection {
-  background: var(--accent);
-  color: var(--background);
+/* Focus visibility */
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
 }
-
-/* Smooth link transitions */
-a {
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-/* Animation keyframes */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-/* Stagger delays for sequential animations */
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
 
 /* Hide scrollbar utility */
 .scrollbar-hide::-webkit-scrollbar {
@@ -123,4 +72,15 @@ a {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Custom minimalist Leaflet pin reset */
+.riakeo-map-pin {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-container {
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  background: var(--surface);
 }
