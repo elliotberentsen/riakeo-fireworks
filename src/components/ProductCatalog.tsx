@@ -24,6 +24,7 @@ export default function ProductCatalog({
   selectId = "catalog-sort",
 }: ProductCatalogProps) {
   const [selectedCategory, setSelectedCategory] = useState<"all" | ProductCategory>("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("popular");
 
   const counts = useMemo(() => {
@@ -33,10 +34,17 @@ export default function ProductCatalog({
   }, [products]);
 
   const filteredAndSorted = useMemo(() => {
-    const filtered =
-      selectedCategory === "all"
-        ? products
-        : products.filter((p) => p.category === selectedCategory);
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = products.filter((p) => {
+      const matchesCategory =
+        selectedCategory === "all" || p.category === selectedCategory;
+      const matchesQuery =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.categoryLabel.toLowerCase().includes(q) ||
+        p.produktfordelar.some((f) => f.toLowerCase().includes(q));
+      return matchesCategory && matchesQuery;
+    });
 
     const list = [...filtered];
     switch (sortBy) {
@@ -54,15 +62,20 @@ export default function ProductCatalog({
       default:
         return list;
     }
-  }, [products, selectedCategory, sortBy]);
+  }, [products, selectedCategory, searchQuery, sortBy]);
 
   return (
-    <div className="space-y-10">
-      {/* Filter & Sort Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-[var(--border)] py-4">
-        <div className="flex flex-wrap items-center gap-6">
+    <div className="space-y-8">
+      {/* Controls Bar */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[var(--border)]">
+        {/* Category Pills or Count */}
+        <div>
           {showCategoryFilter ? (
-            <div className="flex items-center gap-6" role="tablist" aria-label="Filtrera kategori">
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="tablist"
+              aria-label="Filtrera kategori"
+            >
               {[
                 { key: "all" as const, label: "Alla", count: counts.all },
                 { key: "batteri" as const, label: "Batterier", count: counts.batteri },
@@ -76,45 +89,69 @@ export default function ProductCatalog({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(tab.key)}
-                    className={`pb-1 border-b-[1.5px] text-sm transition-colors cursor-pointer ${
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                       active
-                        ? "border-[var(--ink)] text-[var(--ink)] font-medium"
-                        : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                        ? "bg-[var(--obsidian)] text-[#F5F4F0]"
+                        : "bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     {tab.label}
-                    <span className="font-mono-tech text-[11px] ml-1.5 opacity-70">
-                      {tab.count}
+                    <span
+                      className={`ml-1.5 text-xs tabular-nums ${
+                        active ? "text-[#A39F97]" : "text-[var(--ink-muted)]"
+                      }`}
+                    >
+                      ({tab.count})
                     </span>
                   </button>
                 );
               })}
             </div>
           ) : (
-            <p className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+            <p className="text-sm font-medium text-[var(--ink-secondary)] tabular-nums">
               {filteredAndSorted.length} produkter
             </p>
           )}
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-3">
-          {showCategoryFilter && (
-            <span className="sm:hidden font-mono-tech text-xs text-[var(--ink-muted)]">
-              {filteredAndSorted.length} produkter
-            </span>
-          )}
-          <div className="flex items-center gap-3">
+        {/* Search & Sort */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="relative flex-1 sm:w-56">
+            <svg
+              className="w-4 h-4 text-[var(--ink-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.75}
+                d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"
+              />
+            </svg>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Sök produkt..."
+              aria-label="Sök produkt"
+              className="w-full h-10 pl-9 pr-3 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)] text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--ink)] transition-colors"
+            />
+          </div>
+
+          <div className="flex items-center gap-2.5">
             <label
               htmlFor={selectId}
-              className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+              className="text-sm text-[var(--ink-secondary)] whitespace-nowrap"
             >
-              Sortera
+              Sortera:
             </label>
             <select
               id={selectId}
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="h-9 bg-transparent border border-[var(--border)] hover:border-[var(--border-strong)] px-3 pr-8 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--ink)] cursor-pointer transition-colors"
+              className="flex-1 sm:flex-none h-10 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[var(--border-strong)] px-3 pr-8 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--ink)] cursor-pointer transition-colors"
             >
               <option value="popular">Utvalda</option>
               <option value="price-asc">Pris: Lågt till högt</option>
@@ -129,11 +166,23 @@ export default function ProductCatalog({
 
       {/* Product Grid */}
       {filteredAndSorted.length === 0 ? (
-        <p className="py-12 text-[var(--ink-secondary)]">
-          Inga produkter hittades i denna kategori.
-        </p>
+        <div className="py-16 text-center space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]">
+          <p className="text-[var(--ink-secondary)]">
+            Inga produkter matchade din sökning.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery("");
+              setSelectedCategory("all");
+            }}
+            className="inline-flex items-center px-4 py-2 rounded-lg border border-[var(--border-strong)] text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] cursor-pointer"
+          >
+            Återställ filter
+          </button>
+        </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredAndSorted.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}

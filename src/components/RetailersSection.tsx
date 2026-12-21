@@ -170,7 +170,7 @@ function ZoomControls() {
   const map = useMap();
 
   return (
-    <div className="absolute bottom-6 left-6 z-[400] hidden md:flex items-center border border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm">
+    <div className="absolute bottom-6 left-6 z-[400] hidden md:flex items-center rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm shadow-sm">
       <button
         type="button"
         onClick={() => map.zoomOut()}
@@ -178,7 +178,7 @@ function ZoomControls() {
         aria-label="Zooma ut"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 12H4" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M20 12H4" />
         </svg>
       </button>
       <button
@@ -188,7 +188,7 @@ function ZoomControls() {
         aria-label="Zooma in"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 4v16m8-8H4" />
         </svg>
       </button>
     </div>
@@ -261,7 +261,7 @@ export default function RetailersSection({ retailers }: RetailersSectionProps) {
   };
 
   return (
-    <div className="relative h-[calc(100vh-4rem)] w-full overflow-hidden">
+    <div className="relative h-[70vh] min-h-[520px] max-h-[760px] w-full overflow-hidden">
       <MapContainer
         center={initialCenter}
         zoom={5}
@@ -305,18 +305,13 @@ export default function RetailersSection({ retailers }: RetailersSectionProps) {
       </MapContainer>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex md:flex-col absolute right-6 top-6 bottom-6 z-[400] w-[350px] max-w-[90vw] border border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md overflow-hidden">
-        <div className="p-5 space-y-4 border-b border-[var(--border)] flex-shrink-0">
+      <aside className="hidden md:flex md:flex-col absolute right-6 top-6 bottom-6 z-[400] w-[350px] max-w-[90vw] rounded-xl border border-[var(--border)] bg-[var(--bg)]/95 shadow-md backdrop-blur-md overflow-hidden">
+        <div className="p-5 space-y-3.5 border-b border-[var(--border)] flex-shrink-0">
           <div className="flex items-baseline justify-between">
-            <div>
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-                Återförsäljare
-              </p>
-              <h2 className="text-xl font-medium tracking-[-0.02em] text-[var(--ink)] mt-1">
-                Hitta butik
-              </h2>
-            </div>
-            <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
+            <h2 className="text-lg font-semibold tracking-[-0.01em] text-[var(--ink)]">
+              Sök butik
+            </h2>
+            <span className="text-xs font-medium tabular-nums text-[var(--ink-muted)]">
               {filteredRetailers.length} st
             </span>
           </div>
@@ -326,7 +321,7 @@ export default function RetailersSection({ retailers }: RetailersSectionProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Sök ort eller butik..."
-            className="w-full h-10 px-3 bg-[var(--surface-elevated)] border border-[var(--border)] text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--ink)] transition-colors"
+            className="w-full h-10 px-3 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)] text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--ink)] transition-colors"
             aria-label="Sök återförsäljare"
           />
         </div>

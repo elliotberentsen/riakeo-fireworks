@@ -19,16 +19,16 @@ export default function NotFound() {
               Länken du följde verkar inte längre finnas eller så är adressen
               felstavad. Gå tillbaka till sortimentet eller startsidan.
             </p>
-            <div className="pt-2 flex flex-wrap gap-4">
+            <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 href="/sortiment"
-                className="inline-flex items-center justify-center h-12 px-7 bg-[var(--obsidian)] text-[#F5F4F0] text-sm font-medium hover:bg-[#262624] transition-colors"
+                className="inline-flex items-center justify-center h-12 px-6 rounded-lg bg-[var(--obsidian)] text-[#F5F4F0] text-sm font-medium hover:bg-[#262624] transition-colors"
               >
                 Till sortimentet
               </Link>
               <Link
                 href="/"
-                className="inline-flex items-center justify-center h-12 px-7 border border-[var(--border-strong)] text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] transition-colors"
+                className="inline-flex items-center justify-center h-12 px-6 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] transition-colors"
               >
                 Till startsidan
               </Link>

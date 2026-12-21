@@ -40,7 +40,7 @@ export default function ProductAccordion({
           {produktfordelar.map((fordel) => (
             <li
               key={fordel}
-              className="px-3.5 py-1.5 border border-[var(--border)] bg-[var(--surface-elevated)] font-mono-tech text-xs text-[var(--ink)]"
+              className="px-3.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium text-[var(--ink)]"
             >
               {fordel}
             </li>
